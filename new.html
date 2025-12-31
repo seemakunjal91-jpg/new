@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎆 Happy New Year 2026 🎆</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#1d2671,#c33764);
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+.card{
+    background: rgba(255,255,255,0.15);
+    padding:45px 35px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+    box-shadow:0 25px 50px rgba(0,0,0,0.4);
+    max-width:380px;
+}
+
+.year{
+    font-size:52px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+h1{
+    margin:10px 0;
+    font-size:26px;
+}
+
+#wish{
+    font-size:18px;
+    margin:25px 0;
+    min-height:70px;
+}
+
+#reminder{
+    font-size:15px;
+    color:#ffeb3b;
+    display:none;
+    margin-top:10px;
+}
+
+button{
+    padding:14px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background: linear-gradient(135deg,#ffdd00,#ff9f00);
+    color:#333;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{ transform:translateY(-100px) rotate(0deg); }
+    100%{ transform:translateY(100vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="year">2026 ✨</div>
+    <h1>Happy New Year 🎉</h1>
+
+    <p id="wish">Click the button to unlock New Year wishes 😄</p>
+
+    <button onclick="newWish()">New Wish 🎁</button>
+
+    <div id="reminder">👀 Oye! Click karo na… New Year wait kar raha hai 🎆</div>
+</div>
+
+<script>
+const wishes = [
+    "Welcome 2026 🎆 May happiness stay permanent 😄",
+    "New Year, New Dreams, New Energy ✨",
+    "2026 = Less stress 😌 More success 🌟",
+    "Smile more, worry less — it's 2026 😎",
+    "New goals 📌 New wins 🏆",
+    "Peace 🕊️ Progress 🚀 & Positivity 💖",
+    "May your luck stay fully charged 🔋🍀"
+];
+
+let reminderTimer = setTimeout(showReminder, 5000);
+
+function newWish(){
+    clearTimeout(reminderTimer);
+    document.getElementById("reminder").style.display="none";
+
+    const r = Math.floor(Math.random() * wishes.length);
+    document.getElementById("wish").innerText = wishes[r];
+
+    confetti();
+
+    reminderTimer = setTimeout(showReminder, 5000);
+}
+
+function showReminder(){
+    document.getElementById("reminder").style.display="block";
+}
+
+function confetti(){
+    for(let i=0;i<25;i++){
+        const c = document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    }
+}
+</script>
+
+</body>
+</html>
